@@ -1,9 +1,4 @@
-# 分享預覽用的機器人可以讀（產生網址縮圖）；搜尋引擎先不收錄
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
+# 2026-11-30：繁中與英文開放搜尋收錄。
+# 日韓德法（機器翻譯、選單隱藏）靠每頁的 noindex 擋收錄；這裡不擋爬取，搜尋引擎才讀得到 noindex。
 User-agent: *
-Disallow: /
+Allow: /
