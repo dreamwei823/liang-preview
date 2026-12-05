@@ -1,0 +1,4 @@
+/* 2026-12-05 業主：藝評引號裡的字換個顏色，避免段落太均值
+   色號 #8A4A2F（赭紅），對底色 #EFEAE2 對比 5.66:1，過 WCAG AA
+   載在 a11y-fix.css 之後；要退回就把這支的 <link> 拿掉 */
+.reviews blockquote,.essay blockquote{color:#8A4A2F}
