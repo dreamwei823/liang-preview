@@ -8,8 +8,8 @@
 .statement-body{max-width:36em}
 .statement-body p{font-size:18px;line-height:2;margin:0 0 1.4em;color:var(--ink);text-wrap:pretty}
 .statement-body p:last-child{margin-bottom:0}
-html[lang="en"] .statement h2{letter-spacing:0}
-html[lang="en"] .statement-body p{line-height:1.85}
+html:is([lang="en"],[lang="de"],[lang="fr"]) .statement h2{letter-spacing:0}
+html:is([lang="en"],[lang="de"],[lang="fr"]) .statement-body p{line-height:1.85}
 @media (max-width:700px){
   .statement h2{font-size:22px;margin-bottom:24px}
   .statement-body p{font-size:17px;line-height:1.95}
