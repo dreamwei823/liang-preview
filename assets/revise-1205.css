@@ -1,0 +1,59 @@
+/* 2026-12-05 業主截圖紅字修改（橘哥「按照他標記的小字去修改」）
+   首頁創作方向、關於頁兩張黑白照、展歷表年份間距與單元小標、動態頁清單字級
+   載在 a11y-fix.css 之後；要退回就把這支的 <link> 拿掉 */
+
+/* ── 首頁「梁至青創作方向」：小標與內文字級層次分開（H2 28／22，內文 18／17） ── */
+.statement h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.5;letter-spacing:.08em;margin:0 0 36px;padding-top:20px;position:relative}
+.statement h2::before{content:"";position:absolute;top:0;left:0;width:40px;height:1px;background:var(--ink)}
+.statement-body{max-width:36em}
+.statement-body p{font-size:18px;line-height:2;margin:0 0 1.4em;color:var(--ink);text-wrap:pretty}
+.statement-body p:last-child{margin-bottom:0}
+html[lang="en"] .statement h2{letter-spacing:0}
+html[lang="en"] .statement-body p{line-height:1.85}
+@media (max-width:700px){
+  .statement h2{font-size:22px;margin-bottom:24px}
+  .statement-body p{font-size:17px;line-height:1.95}
+}
+
+/* ── 關於頁照片：兩張黑白個照，照原比例不裁；欄寬依長寬比分，兩張等高 ── */
+.about .photos.bw{display:grid;grid-template-columns:1.153fr 1fr;gap:24px;align-items:start;max-width:920px}
+.about .photos.bw img{object-fit:initial;width:100%;height:auto}
+.about .photos.bw figure:nth-child(1) img{aspect-ratio:964/1143}
+.about .photos.bw figure:nth-child(2) img{aspect-ratio:948/1296}
+.about .photos.bw + .photo-cap{max-width:920px}
+@media (max-width:700px){
+  .about .photos.bw{display:grid;grid-template-columns:1.153fr 1fr;gap:10px;margin-right:0;padding-right:0;overflow:visible}
+  .about .photos.bw figure{flex:none}
+}
+
+/* ── 關於頁單元小標（簡介、創作自述、個展…）加大：電腦 36、手機 28 ── */
+.about .cols > div:first-child .label,.about .cols > .text:first-child p.label{font-size:36px;padding-top:20px;letter-spacing:.08em}
+.about .cols > div:first-child .label::before,.about .cols > .text:first-child p.label::before{width:44px}
+@media (max-width:700px){
+  .about .cols > div:first-child .label,.about .cols > .text:first-child p.label{font-size:28px;padding-top:16px}
+}
+
+/* ── 創作自述：只剩一段引文，改單欄（原本兩欄並排會擠在左半邊） ── */
+@media (min-width:701px){
+  .about .cols > div:last-child:has(> .quote){display:block}
+  .about .cols > div:last-child > .quote{max-width:720px}
+}
+
+/* ── 展歷表：年份欄收窄到「四位數＋一個半字」，年份與標題同字級、同基線，間距一致 ── */
+@media (min-width:701px){
+  .about .cols .table td:first-child{width:4.4em;font-size:16px;padding-top:12px;padding-right:0}
+  .about .cols .table td + td{width:auto;padding-right:32px}
+  .about .cols .table td:nth-child(2):last-child{width:auto}
+  .about .cols .table td + td + td{width:38%}
+}
+@media (max-width:700px){
+  .about .cols .table tr{grid-template-columns:3.2em 1fr;column-gap:14px}
+  .about .cols .table td:first-child{font-size:15px;padding-top:2px}
+}
+
+/* ── 動態頁目錄：標題與日期字級加大一點 ── */
+.ix-t{font-size:18px}
+.ix-s{font-size:14px}
+@media (max-width:700px){
+  .ix-t{font-size:17px}
+}
