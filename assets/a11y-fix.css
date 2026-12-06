@@ -76,3 +76,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .speed button,.coll-group a{position:relative}
 .speed button::before{content:"";position:absolute;inset:-4px -7px}
 .coll-group a::before{content:"";position:absolute;inset:-10px -5px}
+
+/* ── 2026-12-06 業主反應「切英文版不順」：語言不再收成一顆膠囊（要點兩下、點了還會跳位、EN 只有 18px 寬）
+   改成直接顯示「繁中｜EN」，目前語言深色、另一個語言加底線；可點範圍擴到 44px；手機放右上角跟名字同一行 ── */
+.nav .lang{display:flex;gap:8px;align-items:center;font-size:14px;letter-spacing:.04em;margin-left:12px}
+.nav .lang span[aria-current]{color:var(--ink)}
+.nav .lang a{position:relative;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.35em}
+.nav .lang a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.nav .lang a::before{content:"";position:absolute;inset:-12px -13px}
+@media (max-width:700px){
+  .nav .lang{position:absolute;top:18px;right:var(--gut);margin:0;flex-basis:auto;font-size:14px}
+}

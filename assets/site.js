@@ -115,15 +115,7 @@
   });
 })();
 
-/* 2026-11-18 手機：語言收成一顆，點了才展開（沒有 JS 時照舊整排顯示） */
-(function(){
-  var l=document.querySelector('.lang');if(!l)return;
-  var cur=l.querySelector('span[aria-current]');if(!cur)return;
-  l.classList.add('js');cur.setAttribute('role','button');cur.setAttribute('tabindex','0');cur.setAttribute('aria-expanded','false');
-  function t(){var o=l.classList.toggle('open');cur.setAttribute('aria-expanded',o?'true':'false');}
-  cur.addEventListener('click',t);
-  cur.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
-})();
+/* 2026-11-18 手機：語言收成一顆，點了才展開——2026-12-06 業主反應切英文不順，拿掉；語言改直接顯示「繁中｜EN」（樣式在 a11y-fix.css 尾段） */
 
 // 2026-11-25 橘哥：表格每筆「主資訊＋括號補充」拆開——手機補充換到下一行變小字，電腦照舊同一行
 (function(){
