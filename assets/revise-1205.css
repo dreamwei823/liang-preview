@@ -92,3 +92,7 @@ html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .table .sub{white-spac
 html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .text p:not(.label),html:is([lang="en"],[lang="de"],[lang="fr"]) .about .quote blockquote.long{text-justify:auto}
 /* 韓文以空格分詞（keep-all），兩端對齊也用詞間撐，不拆開諺文字 */
 html[lang="ko"] .about .cols .text p:not(.label),html[lang="ko"] .about .quote blockquote.long{text-justify:inter-word}
+/* 單元小標不自動斷字（瀏覽器會斷成 Einzelausstellun-gen）；德文長複合字在 HTML 用 &shy; 指定斷點：Einzel-ausstellungen */
+html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > div:first-child .label,html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > .text:first-child p.label{hyphens:manual;-webkit-hyphens:manual}
+/* 英德法在手機窄欄改靠左（保留斷字）：拉丁文字在 390 寬兩端對齊會出現大字距「河道」；電腦、平板照業主要求兩端對齊 */
+@media (max-width:700px){html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .text p:not(.label),html:is([lang="en"],[lang="de"],[lang="fr"]) .about .quote blockquote.long{text-align:left}}
