@@ -57,3 +57,24 @@ html:is([lang="en"],[lang="de"],[lang="fr"]) .statement-body p{line-height:1.85}
 @media (max-width:700px){
   .ix-t{font-size:17px}
 }
+
+/* ══ 2026-12-06 業主第二輪截圖紅字（關於頁） ══ */
+/* 簡介：左右兩端對齊（拉丁語系開斷字，避免字距被拉開） */
+.about .cols .text p:not(.label){text-align:justify;text-justify:inter-character}
+html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .text p:not(.label){hyphens:auto;-webkit-hyphens:auto}
+/* 創作自述：引文加引號（依語言），第二段業主自述字級小一號 */
+.about .quote blockquote::before{content:"「"}.about .quote blockquote::after{content:"」"}
+html:is([lang="ko"]) .about .quote blockquote::before{content:"“"}html:is([lang="ko"]) .about .quote blockquote::after{content:"”"}
+html[lang="de"] .about .quote blockquote::before{content:"„"}html[lang="de"] .about .quote blockquote::after{content:"“"}
+html[lang="fr"] .about .quote blockquote::before{content:"«\00a0"}html[lang="fr"] .about .quote blockquote::after{content:"\00a0»"}
+html[lang="en"] .about .quote blockquote[lang="zh-Hant"]::before{content:"「"}html[lang="en"] .about .quote blockquote[lang="zh-Hant"]::after{content:"」"}
+html[lang="en"] .about .quote .tr::before{content:"“"}html[lang="en"] .about .quote .tr::after{content:"”"}
+.about .quote blockquote.long{font-size:20px;line-height:1.95;margin-top:44px;text-align:justify;text-justify:inter-character}
+html:is([lang="en"],[lang="de"],[lang="fr"]) .about .quote blockquote.long{font-size:19px;line-height:1.75;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:700px){.about .quote blockquote.long{font-size:18px;margin-top:32px}}
+/* 展歷表：同一年的每一筆都顯示年份（業主要「千年之華」「內景」那兩筆補年份；about-fix.js 的隱藏改不生效） */
+.about .table tr.same-yr td:first-child{color:var(--ink-2)}
+/* 照片圖說：拿掉出處，引句本身可點，後面加箭頭 */
+.photo-cap .cap-link{color:inherit;text-decoration:underline;text-decoration-color:#8C8175;text-decoration-thickness:1px;text-underline-offset:.35em}
+.photo-cap .cap-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.photo-cap .cap-link .arr{font-family:var(--sans);margin-left:.5em;text-decoration:none;display:inline-block}
