@@ -78,3 +78,17 @@ html:is([lang="en"],[lang="de"],[lang="fr"]) .about .quote blockquote.long{font-
 .photo-cap .cap-link{color:inherit;text-decoration:underline;text-decoration-color:#8C8175;text-decoration-thickness:1px;text-underline-offset:.35em}
 .photo-cap .cap-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .photo-cap .cap-link .arr{font-family:var(--sans);margin-left:.5em;text-decoration:none;display:inline-block}
+/* ══ 2026-12-06c 正式站雙寬目視複驗後修正 ══ */
+/* 兩端對齊的段落不用 text-wrap:pretty：pretty 會提早換行，justify 再把那行字距拉開（手機簡介第三段、英文簡介第二段出現大字距） */
+.about .cols .text p:not(.label),.about .quote blockquote.long{text-wrap:wrap}
+/* 英德法單元小標：36px 在 12em 欄裡會把 statement、Einzelausstellungen 從字中間切斷；拉丁語系改 26px、字距收、長複合字照語言規則加連字號斷 */
+html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > div:first-child .label,html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > .text:first-child p.label{font-size:26px;letter-spacing:.01em;overflow-wrap:normal;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:700px){html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > div:first-child .label,html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > .text:first-child p.label{font-size:24px}}
+/* 德法展歷表：長字照語言規則斷，不撐破欄 */
+html:is([lang="de"],[lang="fr"]) .about .table td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+/* 英德法展歷表的括號補充（場地、場次說明）可能很長，不再整組不拆行 */
+html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .table .sub{white-space:normal}
+/* 拉丁語系兩端對齊用字間（inter-word）撐，不用字元間撐——inter-character 會把英文字母一個個拉開 */
+html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .text p:not(.label),html:is([lang="en"],[lang="de"],[lang="fr"]) .about .quote blockquote.long{text-justify:auto}
+/* 韓文以空格分詞（keep-all），兩端對齊也用詞間撐，不拆開諺文字 */
+html[lang="ko"] .about .cols .text p:not(.label),html[lang="ko"] .about .quote blockquote.long{text-justify:inter-word}

@@ -92,14 +92,16 @@
   });
   document.querySelectorAll('p,li,h1,h2,h3,blockquote,figcaption,dd,.q,.by,.sm,.h').forEach(function(el){
     if(el.querySelector('p,li,ul,ol,dl,table,img,figure,blockquote,div,.nb'))return;
+    if(el.classList.contains('label'))return; // 2026-12-06 單元小標不綁字：英法小標被綁成一整塊，窄欄會撐破
     if((el.textContent||'').trim().length<8)return;
     var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;
     while((n=w.nextNode())){if(n.nodeValue.trim())last=n;}
     if(!last)return;
     var s=last.nodeValue.replace(/\s+$/,'');
     if(CJK.test(s.slice(-8))||CJK.test((el.textContent||'').trim().slice(-8))){
-      var i=s.length,c=0;
-      while(i>0&&c<3){i--;if(!PUNCT.test(s.charAt(i)))c++;}
+      // 兩端對齊的段落只綁最後 2 字：綁 3 字會讓前一行少字、被 justify 拉出明顯字距（2026-12-06 實測 390 寬 3.0→約 1px）
+      var i=s.length,c=0,K=getComputedStyle(el).textAlign==='justify'?2:3;
+      while(i>0&&c<K){i--;if(!PUNCT.test(s.charAt(i)))c++;}
       var sp=document.createElement('span');sp.className='nb';
       var prev=last.previousSibling;
       if(c<3&&i===0&&prev&&prev.nodeType===1&&last.parentNode===el&&(prev.textContent||'').length<=8){
