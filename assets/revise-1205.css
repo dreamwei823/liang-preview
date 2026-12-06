@@ -96,3 +96,5 @@ html[lang="ko"] .about .cols .text p:not(.label),html[lang="ko"] .about .quote b
 html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > div:first-child .label,html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > .text:first-child p.label{hyphens:manual;-webkit-hyphens:manual}
 /* 英德法在手機窄欄改靠左（保留斷字）：拉丁文字在 390 寬兩端對齊會出現大字距「河道」；電腦、平板照業主要求兩端對齊 */
 @media (max-width:700px){html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .text p:not(.label),html:is([lang="en"],[lang="de"],[lang="fr"]) .about .quote blockquote.long{text-align:left}}
+/* 12-06 業主刪掉創作自述第一段引言：剩下的長段變成第一段，上距歸零才會對齊左邊單元標題 */
+.about .quote blockquote.long:first-child{margin-top:0}
