@@ -87,3 +87,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 @media (max-width:700px){
   .nav .lang{position:absolute;top:18px;right:var(--gut);margin:0;flex-basis:auto;font-size:14px}
 }
+
+/* 2026-12-07 全站尺寸檢查：手機選單折成兩、三行時（日文、窄手機），只有第一個連結往左拉齊，第二行起往右縮 6.5px。
+   改成整條選單往左拉，每一行開頭都跟內容左緣切齊 */
+@media (max-width:700px){
+  .nav,.about .nav{margin-left:-6.5px}
+  .nav > a:first-of-type,.about .nav > a:first-of-type{margin-left:0}
+}

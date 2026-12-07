@@ -98,3 +98,17 @@ html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > div:first-child .lab
 @media (max-width:700px){html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols .text p:not(.label),html:is([lang="en"],[lang="de"],[lang="fr"]) .about .quote blockquote.long{text-align:left}}
 /* 12-06 業主刪掉創作自述第一段引言：剩下的長段變成第一段，上距歸零才會對齊左邊單元標題 */
 .about .quote blockquote.long:first-child{margin-top:0}
+/* 2026-12-07 業主截圖紅字「左右段對齊」：簡介原本用 columns:2 讓瀏覽器自己分欄，Safari 把段距放到右欄頂端、右欄比左欄低一截，
+   而且 Safari／Chrome 分法不同。改成固定兩欄：左欄第 1、2 段，右欄第 3 段（業主看到並認可的分法），兩欄第一行切齊 */
+@media (min-width:1100px){
+  .about .cols > .text:last-child{columns:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;row-gap:1.4em;align-items:start;align-content:start}
+  .about .cols > .text:last-child > p{margin:0}
+  .about .cols > .text:last-child > p:nth-of-type(1){grid-column:1;grid-row:1}
+  .about .cols > .text:last-child > p:nth-of-type(2){grid-column:1;grid-row:2}
+  .about .cols > .text:last-child > p:nth-of-type(3){grid-column:2;grid-row:1 / span 2}
+}
+/* 2026-12-07 業主截圖紅字「齊尾」：首頁「梁至青創作方向」兩段都左右切齊（同關於頁做法）；英德法手機窄欄仍靠左，避免大塊字距 */
+.statement-body p{text-align:justify;text-justify:inter-character;text-wrap:wrap}
+html[lang="ko"] .statement-body p{text-justify:inter-word}
+html:is([lang="en"],[lang="de"],[lang="fr"]) .statement-body p{text-justify:auto;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:700px){html:is([lang="en"],[lang="de"],[lang="fr"]) .statement-body p{text-align:left}}
