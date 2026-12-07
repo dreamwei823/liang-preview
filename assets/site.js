@@ -111,8 +111,10 @@
       sp.textContent=s.slice(i);
       last.nodeValue=s.slice(0,i);last.parentNode.insertBefore(sp,last.nextSibling);
     }else{
-      var j=s.lastIndexOf(' ');
-      if(j>0&&s.length-j<=14)last.nodeValue=s.slice(0,j)+' '+s.slice(j+1);
+      // 2026-12-07 Safari 實測：只有兩個字的短句（德法收藏欄「Privatsammlung (Modebranche)」、德文小標）綁起來就整串斷不開、撐出手機畫面。
+      // 改成：前面至少還有一個字、而且綁起來那塊 ≤18 字元才綁
+      var j=s.lastIndexOf(' '),k=j>0?s.lastIndexOf(' ',j-1):-1;
+      if(j>0&&k>0&&s.length-j<=14&&s.length-k-1<=18)last.nodeValue=s.slice(0,j)+' '+s.slice(j+1);
     }
   });
 })();
