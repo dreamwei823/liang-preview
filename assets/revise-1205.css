@@ -112,3 +112,6 @@ html:is([lang="en"],[lang="de"],[lang="fr"]) .about .cols > div:first-child .lab
 html[lang="ko"] .statement-body p{text-justify:inter-word}
 html:is([lang="en"],[lang="de"],[lang="fr"]) .statement-body p{text-justify:auto;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:700px){html:is([lang="en"],[lang="de"],[lang="fr"]) .statement-body p{text-align:left}}
+
+/* 2026-12-10 首頁輪播第一張放講座海報（直幅）：手機不撐滿 80vw 寬，照比例縮，說明字才會貼齊海報左緣 */
+@media (max-width:700px){.reel figure.poster img{width:auto;max-width:80vw}}
