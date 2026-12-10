@@ -158,13 +158,21 @@
   });
 })();
 
-/* 2026-11-26 首頁輪播：橫向捲動裡的圖瀏覽器常常等太晚才載，滑動或頁面載完後就先把整排載好 */
+/* 2026-11-26 首頁輪播：橫向捲動裡的圖瀏覽器常常等太晚才載，滑動或頁面載完後就先載好
+   2026-12-10 改成一張接一張載（原本一次全部載，慢網路時會跟眼前那張搶頻寬） */
 (function(){
   var r=document.querySelector('.reel'); if(!r)return;
   var done=false;
-  function eager(){if(done)return;done=true;[].forEach.call(r.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager';});}
-  r.addEventListener('scroll',eager,{passive:true});
-  r.addEventListener('pointerdown',eager,{passive:true});
-  r.addEventListener('focus',eager);
-  if(document.readyState==='complete')setTimeout(eager,1200);else window.addEventListener('load',function(){setTimeout(eager,1200);});
+  function next(){
+    var i=r.querySelector('img[loading="lazy"]'); if(!i)return;
+    var gone=false; function go(){if(gone)return;gone=true;next();}
+    i.addEventListener('load',go); i.addEventListener('error',go);
+    i.loading='eager';
+    if(i.complete)go();
+  }
+  function start(){if(done)return;done=true;next();}
+  r.addEventListener('scroll',start,{passive:true});
+  r.addEventListener('pointerdown',start,{passive:true});
+  r.addEventListener('focus',start);
+  if(document.readyState==='complete')setTimeout(start,1200);else window.addEventListener('load',function(){setTimeout(start,1200);});
 })();
